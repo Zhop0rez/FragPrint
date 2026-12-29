@@ -1,0 +1,38 @@
+name: Deploy showcase manually
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/configure-pages@v5
+      - name: Fetch verified public release files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          test "$(gh release view v0.1.0 --json isDraft --jq .isDraft)" = false
+          gh release download v0.1.0 -p 'FragPrint-Full.mp4' -p 'FragPrint-Setup.exe' --dir docs/media
+          echo '217662317366ffa0ca9d3202440efbfb6be9767a8949c85cca62187ea2404295  docs/media/FragPrint-Full.mp4' | sha256sum -c
+          echo 'f0530e4fbb536353d823c2c1969fb70aa349e90d9afb2cbe6f5ee8a16c477ff9  docs/media/FragPrint-Setup.exe' | sha256sum -c
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: docs
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

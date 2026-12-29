@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FragPrint — Automatic CS2 Highlights</title>
+<meta name="description" content="Turn local Counter-Strike 2 demos into first-person highlight videos on Windows. Watch the full 1080p60 showcase.">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="site.css">
+<script defer src="site.js"></script>
+</head><body id="top">
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 3.8q0-2 2-1l14 8.3q1.5.9 0 1.8L8 21.2q-2 1-2-1z"/></symbol>
+<symbol id="win" viewBox="0 0 24 24"><path fill="currentColor" d="M1 4l9-1.3V11H1zm10.5-1.5L23 1v10H11.5zM1 12.5h9v8.7L1 20zm10.5 0H23V23l-11.5-1.6z"/></symbol>
+<symbol id="git" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .7a11.5 11.5 0 00-3.64 22.4c.58.1.79-.25.79-.55v-2.14c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.7.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.02 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.56-.28-5.25-1.28-5.25-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 015.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.8 1.19 1.83 1.19 3.08 0 4.41-2.7 5.39-5.27 5.67.42.36.78 1.06.78 2.14v3.13c0 .3.21.66.8.55A11.5 11.5 0 0012 .7"/></symbol>
+</defs></svg>
+<header><div class="wrap row">
+<a class="brand" href="#top"><img src="mark.svg" alt="">FRAGPRINT</a>
+<nav><a href="#moments" data-t="chapters"></a><a href="#how" data-t="how"></a><a href="#faq">FAQ</a></nav>
+<div class="links"><select aria-label="Language"><option value="en">EN</option><option value="ru">RU</option><option value="uk">UA</option></select>
+<a href="https://github.com/Zhop0rez/FragPrint" class="gh" aria-label="GitHub"><svg><use href="#git"/></svg><span>GitHub ↗</span></a></div>
+</div></header>
+<main id="home">
+<div class="wrap hero">
+<section class="intro">
+<div class="eyebrow"><i></i> COUNTER-STRIKE 2</div>
+<h1><span data-t="h1"></span><br><em data-t="h2"></em></h1>
+<p data-t="lead"></p>
+<a class="cta" href="media/FragPrint-Setup.exe" download><svg><use href="#win"/></svg><span data-t="download"></span></a>
+<div class="meta">Windows x64 <b>·</b> v0.1.0 Beta <b>·</b> GPL-3.0</div>
+</section>
+<div class="viewer" id="showcase">
+<div class="frame"><video id="film" playsinline controls preload="none" poster="cover.jpg" src="media/FragPrint-Full.mp4" aria-label="FragPrint showcase"></video>
+<button class="poster" aria-label="Play FragPrint"><img src="cover.jpg" alt=""><span class="quality">1080p <b>60</b></span><span class="go"><svg><use href="#play"/></svg></span>
+<span class="legend"><strong data-t="watch"></strong><small>01:14</small></span></button></div>
+<div class="soundtrack"><a href="https://www.youtube.com/watch?v=0G3xwKGlfoc" target="_blank" rel="noopener noreferrer">♫ LONOWN &amp; Asenssia — addiction ↗</a> <span>℗ 2026 ARCADIA</span></div>
+<div class="under"><span>DE_VERTIGO</span><div class="ticks"></div><span>00:00 / 01:14</span></div>
+</div></div>
+<section class="wrap section" id="moments"><div class="title"><h2 data-t="chapters"></h2><span data-t="jump"></span></div>
+<div id="items"></div></section>
+<section class="wrap section steps" id="how">
+<div><h2 data-t="how"></h2><ol></ol></div><img loading="lazy" src="start.png" alt="FragPrint Windows app">
+</section>
+<section class="wrap section questions" id="faq"><h2>FAQ</h2><div id="answers"></div></section>
+</main>
+<footer><div class="wrap row"><a class="brand" href="#top"><img src="mark.svg" alt="">FRAGPRINT</a><a href="https://github.com/Zhop0rez/FragPrint/blob/main/LICENSE">GPL-3.0</a><a href="https://github.com/Zhop0rez/FragPrint">GitHub ↗</a></div></footer>
+</body></html>
